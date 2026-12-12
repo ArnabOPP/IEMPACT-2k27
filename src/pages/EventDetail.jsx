@@ -181,9 +181,15 @@ export default function EventDetail() {
             <p className="evd__tag">“{ev.tagline}”</p>
 
             <div className="evd__cta">
-              <Link to="/contact" className="evd__btn evd__btn--solid">
+              {ev.form && (
+                <a href={ev.form} target="_blank" rel="noopener noreferrer" className="evd__btn evd__btn--solid">
+                  Register now
+                  <span aria-hidden="true">→</span>
+                </a>
+              )}
+              <Link to="/contact" className={`evd__btn${ev.form ? '' : ' evd__btn--solid'}`}>
                 Enquire to register
-                <span aria-hidden="true">→</span>
+                {!ev.form && <span aria-hidden="true">→</span>}
               </Link>
               <Link to="/schedule" className="evd__btn">
                 View schedule

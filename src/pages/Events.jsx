@@ -48,13 +48,16 @@ function Ticket({ ev, i }) {
 
   return (
     <li className="tk" style={{ '--i': i }}>
-      <Link to={`/events/${ev.no}`} className="tk__link" aria-label={`${ev.name} — ${ev.category}`}>
+      <div className="tk__link">
       <article
         ref={ref}
         className="tk__body"
         onPointerMove={move}
         onPointerLeave={leave}
       >
+        {/* the whole ticket opens the event page; the buttons sit above this */}
+        <Link to={`/events/${ev.no}`} className="tk__hit" tabIndex={-1} aria-hidden="true" />
+
         <div className="tk__poster">
           <img src={ev.card} alt="" loading="lazy" draggable="false" />
         </div>
@@ -71,6 +74,24 @@ function Ticket({ ev, i }) {
             <span>Registration</span>
             <strong>{feeText(ev.fees)}</strong>
           </p>
+          <div className="tk__actions">
+            {ev.form ? (
+              <a
+                className="tk__btn tk__btn--solid"
+                href={ev.form}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Register now for ${ev.name}`}
+              >
+                Register now
+              </a>
+            ) : (
+              <span className="tk__btn tk__btn--off">Opening soon</span>
+            )}
+            <Link className="tk__btn" to={`/events/${ev.no}`} aria-label={`${ev.name} event description`}>
+              Description
+            </Link>
+          </div>
           <div className="tk__foot">
             <span className="tk__barcode" aria-hidden="true" />
             <span className="tk__year">IEMPACT ’27</span>
@@ -79,7 +100,7 @@ function Ticket({ ev, i }) {
 
         <span className="tk__foil" aria-hidden="true" />
       </article>
-      </Link>
+      </div>
     </li>
   )
 }
