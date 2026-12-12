@@ -2,7 +2,7 @@
 // NOTE: `tagline` is placeholder copy (shown under the carousel) — edit freely.
 // Optional `rules`: [{ title, items[] }] — shown on the event page under "Rules & eligibility".
 // Optional `form`: the event's own registration Google Form; without it, no Register button is shown.
-// Optional `fees`: [{ label?, amount }] in ₹ (label = Solo/Duo/Group etc.) and `pocs`: [{ name, phone }] — from the Sub-Event Details sheet.
+// Optional `fees`: [{ label?, amount }] in ₹, 0 = free (label = Solo/Duo/Group etc.) and `pocs`: [{ name, phone }] — from the Sub-Event Details sheet.
 // `group` sorts each event into a segment on the Events page (see `segments`).
 export const events = [
   {
@@ -292,7 +292,7 @@ export const events = [
     ],
   },
   { no: '09', group: 'cultural', sub: 'music', name: 'Re:লৌক', category: 'Folk Music', card: '/re-lok.jpg', tagline: 'Folk traditions, reborn on stage' },
-  { no: '07', group: 'sports', sub: 'outdoor', name: 'Champions League', form: 'https://forms.gle/v5oaCehF7VmNwbdn8', category: 'Futsal', card: '/futsal.jpg', tagline: 'Fast feet, fierce goals, five-a-side glory' },
+  { no: '07', group: 'sports', sub: 'outdoor', name: 'Champions League', form: 'https://forms.gle/v5oaCehF7VmNwbdn8', category: 'Futsal', card: '/futsal.jpg', tagline: 'Fast feet, fierce goals, five-a-side glory', fees: [{ label: 'Per team', amount: 599 }] },
   {
     no: '08', group: 'cultural', sub: 'dance', name: 'Step-is-tan', form: 'https://forms.gle/3ntGEFhWHQbLz7gt5', category: 'Street Dance Battle', card: '/step-is-tan.jpg', tagline: 'Own the ground, bring your best move',
     fees: [{ amount: 199 }],
@@ -398,6 +398,7 @@ export const events = [
   },
   {
     no: '12', group: 'cultural', sub: 'drama', name: 'Halla Bol', form: 'https://forms.gle/qKjC1U9AGg2yVqDb9', category: 'Street Play', card: '/halla-bol.jpg', tagline: 'Raise your voice, take the street',
+    fees: [{ amount: 499 }],
     rules: [
       {
         title: 'Team and time',
@@ -466,15 +467,16 @@ export const events = [
   },
   { no: '15', group: 'sports', sub: 'esports', name: 'Call of Duty: Mobile', category: 'Mobile Esports', card: '/cod-mobile.jpg', tagline: 'Drop in, squad up, own the lobby' },
   { no: '16', group: 'sports', sub: 'esports', name: 'BGMI', category: 'Mobile Esports', card: '/bgmi.jpg', tagline: 'Drop in, survive, be the last squad standing' },
-  { no: '17', group: 'sports', sub: 'indoor', name: 'Mind Over Moves', form: 'https://forms.gle/gmAZnVqtpro1byvP8', category: 'Rapid Chess Tournament', card: '/chess.jpg', tagline: 'Outthink your opponent, one move at a time' },
-  { no: '22', group: 'sports', sub: 'indoor', name: 'Carrom', form: 'https://forms.gle/XUApY1sGXovBcgoD7', category: 'Board Game Tournament', card: '/carrom.jpg', tagline: 'Aim sharp, strike smart, chase the queen' },
-  { no: '23', group: 'sports', sub: 'indoor', name: 'Table Tennis', form: 'https://forms.gle/sFSRs9HubLRkzrVt7', category: 'Table Tennis Tournament', card: '/table-tennis.jpg', tagline: 'Fast rallies, sharp reflexes, ultimate glory' },
-  { no: '24', group: 'sports', sub: 'outdoor', name: 'Badminton', form: 'https://docs.google.com/forms/d/1rktoR_SjtBsOm8XBhzjRznZfl2jikuG39yALgnUbECQ/viewform', category: 'Badminton Tournament', card: '/badminton.jpg', tagline: 'Every rally counts, every point matters' },
+  { no: '17', group: 'sports', sub: 'indoor', name: 'Mind Over Moves', form: 'https://forms.gle/gmAZnVqtpro1byvP8', category: 'Rapid Chess Tournament', card: '/chess.jpg', tagline: 'Outthink your opponent, one move at a time', fees: [{ amount: 80 }] },
+  { no: '22', group: 'sports', sub: 'indoor', name: 'Carrom', form: 'https://forms.gle/XUApY1sGXovBcgoD7', category: 'Board Game Tournament', card: '/carrom.jpg', tagline: 'Aim sharp, strike smart, chase the queen', fees: [{ amount: 70 }] },
+  { no: '23', group: 'sports', sub: 'indoor', name: 'Table Tennis', form: 'https://forms.gle/sFSRs9HubLRkzrVt7', category: 'Table Tennis Tournament', card: '/table-tennis.jpg', tagline: 'Fast rallies, sharp reflexes, ultimate glory', fees: [{ label: 'Singles', amount: 100 }, { label: 'Doubles', amount: 200 }] },
+  { no: '24', group: 'sports', sub: 'outdoor', name: 'Badminton', form: 'https://docs.google.com/forms/d/1rktoR_SjtBsOm8XBhzjRznZfl2jikuG39yALgnUbECQ/viewform', category: 'Badminton Tournament', card: '/badminton.jpg', tagline: 'Every rally counts, every point matters', fees: [{ label: 'Singles', amount: 200 }, { label: 'Doubles', amount: 400 }] },
   { no: '25', group: 'sports', sub: 'outdoor', name: 'Tug of War', category: 'Team Strength Contest', card: '/tug-of-war.jpg', tagline: 'Pull hard, stand strong, conquer together' },
   { no: '26', group: 'sports', sub: 'outdoor', name: 'Arm Wrestling', category: 'Strength Contest', card: '/arm-wrestling.jpg', tagline: 'Lock in, power up, dominate' },
   { no: '27', group: 'sports', sub: 'esports', name: 'E-Football', category: 'Football Esports', card: '/e-football.jpg', tagline: 'Controllers locked in, glory is real' },
   {
     no: '28', group: 'cultural', sub: 'drama', name: 'Shrutirawngo', form: 'https://forms.gle/oUfQpDH4wSBF7D7JA', category: 'Audio Drama', card: '/shrutirawngo.jpg', tagline: 'The screen goes dark, the story comes alive',
+    fees: [{ amount: 299 }],
     rules: [
       {
         title: 'Team and time',
@@ -534,7 +536,7 @@ export const events = [
   // Technical workshops — names and details are still to be announced
   {
     no: '19', group: 'technical', name: 'MAYA: Beyond Prompts', form: 'https://forms.gle/jayZNyk5qxgeP4Mr9', category: 'Agentic AI Workshop', card: '/workshop-1.png', tagline: 'Go beyond prompts and build with agentic AI',
-    fees: [{ amount: 99 }],
+    fees: [{ amount: 0 }],
     pocs: [{ name: 'Debangshu Chatterjee', phone: '6290277345' }],
     rules: [
       {

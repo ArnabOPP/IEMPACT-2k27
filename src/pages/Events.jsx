@@ -8,7 +8,7 @@ const live = segments.filter((s) => countOf(s.id) > 0)
 
 // "₹300", or "Solo ₹150 · Duo ₹400 · Group ₹1000" when fees differ by category
 const feeText = (fees) =>
-  fees?.length ? fees.map((f) => `${f.label ? `${f.label} ` : ''}₹${f.amount}`).join(' · ') : 'TBA'
+  fees?.length ? fees.map((f) => `${f.label ? `${f.label} ` : ''}${f.amount ? `₹${f.amount}` : 'Free'}`).join(' · ') : 'TBA'
 
 // =====================================================
 // MOON — a phase icon (0 new … 4 full), after the halo of

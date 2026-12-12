@@ -125,7 +125,7 @@ export default function EventDetail() {
                 {ev.fees.map((f) => (
                   <li key={f.label ?? 'fee'}>
                     <span>{f.label ?? 'Per registration'}</span>
-                    <strong>₹{f.amount}</strong>
+                    <strong>{f.amount ? `₹${f.amount}` : 'Free'}</strong>
                   </li>
                 ))}
               </ul>
