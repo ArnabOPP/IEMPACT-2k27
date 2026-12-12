@@ -10,7 +10,7 @@ const tiers = [
   {
     id: 'head',
     role: 'Faculty Head',
-    people: [{ name: 'Prof. Dr. Sanghamitra Poddar', phone: '+91 7439 555 091', linkedin: '' }],
+    people: [{ name: 'Prof. Dr. Sanghamitra Poddar', linkedin: '' }],
   },
   {
     id: 'culture',
