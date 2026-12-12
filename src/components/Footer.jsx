@@ -207,6 +207,17 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* VENUE MAP */}
+        <div className="footer__map">
+          <iframe
+            title="Map to the IEM Management Building, Salt Lake Sector V"
+            src="https://maps.google.com/maps?q=IEM%20Management%20House%2C%20Sector%20V%2C%20Salt%20Lake%2C%20Kolkata&z=16&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+
         {/* WORDMARK */}
         <p className="footer__wordmark" aria-hidden="true">
           IEMPACT

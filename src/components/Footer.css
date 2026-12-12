@@ -465,3 +465,18 @@ body:has(.gal) .footer__clouds {
     padding: 12px 0;
   }
 }
+
+/* ---- venue map ---- */
+.footer__map {
+  margin: 40px 0 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+}
+
+.footer__map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 30vw, 320px);
+  border: 0;
+}
