@@ -198,9 +198,9 @@ export default function Footer() {
           <div className="footer__col">
             <h3>Find us</h3>
             <address>
-              Institute of Engineering
+              IEM Management Building
               <br />
-              &amp; Management
+              Salt Lake, Sector V
               <br />
               Kolkata, West Bengal
             </address>
