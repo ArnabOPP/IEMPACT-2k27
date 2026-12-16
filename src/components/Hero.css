@@ -448,3 +448,28 @@
     animation: none;
   }
 }
+
+/* ---- brochure: highlighted in gold ---- */
+.hero__actions .hero__brochure {
+  border: 1px solid #ffe3a1;
+  background: linear-gradient(180deg, #ffdf8e, #f4b63c);
+  color: #3a0a06;
+  font-weight: 700;
+  animation: hero-brochure 2.2s ease-out infinite;
+}
+
+.hero__brochure .lbtn__orb {
+  background: #3a0a06;
+  color: #ffdf8e;
+}
+
+@keyframes hero-brochure {
+  0%, 100% { box-shadow: 0 10px 26px -8px rgba(255, 196, 70, 0.75), 0 0 0 0 rgba(255, 210, 110, 0.6); }
+  60% { box-shadow: 0 10px 26px -8px rgba(255, 196, 70, 0.75), 0 0 0 12px rgba(255, 210, 110, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__actions .hero__brochure {
+    animation: none;
+  }
+}

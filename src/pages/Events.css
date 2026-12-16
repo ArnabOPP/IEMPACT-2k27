@@ -746,19 +746,33 @@ body:has(.evp) .footer {
   align-items: center;
   gap: 10px;
   margin: 18px 0 4px;
-  padding: 13px 26px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 14px 30px;
+  border: 1px solid #ffe3a1;
   border-radius: 999px;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
+  background: linear-gradient(180deg, #ffdf8e, #f4b63c);
+  color: #3a0a06;
+  font-size: 13px;
+  font-weight: 800;
   letter-spacing: 0.16em;
   text-decoration: none;
   text-transform: uppercase;
-  transition: transform 0.35s var(--ease-liquid), background 0.2s;
+  transition: transform 0.35s var(--ease-liquid), filter 0.2s;
+  animation: evp-brochure 2.2s ease-out infinite;
 }
 
 .evp__brochure:hover {
-  background: rgba(255, 255, 255, 0.14);
+  filter: brightness(1.08);
   transform: translateY(-3px);
+}
+
+
+@keyframes evp-brochure {
+  0%, 100% { box-shadow: 0 10px 26px -8px rgba(255, 196, 70, 0.75), 0 0 0 0 rgba(255, 210, 110, 0.6); }
+  60% { box-shadow: 0 10px 26px -8px rgba(255, 196, 70, 0.75), 0 0 0 12px rgba(255, 210, 110, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evp__brochure {
+    animation: none;
+  }
 }
