@@ -447,6 +447,7 @@ export const events = [
   },
   {
     no: '13', group: 'cultural', sub: 'drama', name: 'IEM Unfiltered', form: 'https://forms.gle/TyMAUZSnLM1iyZ7f7', category: 'Open-Mic Acts', card: '/iem-unfiltered.jpg', tagline: 'Picked from the crowd, live between the acts',
+    fees: [{ amount: 0 }],
     rules: [
       {
         title: 'Format',
