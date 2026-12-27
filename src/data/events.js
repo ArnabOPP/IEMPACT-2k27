@@ -466,7 +466,8 @@ export const events = [
       },
     ],
   },
-  { no: '15', group: 'sports', sub: 'esports', name: 'Call of Duty: Mobile', category: 'Mobile Esports', card: '/cod-mobile.jpg', tagline: 'Drop in, squad up, own the lobby' },
+  // NOTE: /real-cricket.svg is a placeholder poster — swap `card` for the real artwork when it is ready.
+  { no: '15', group: 'sports', sub: 'esports', name: 'Real Cricket', category: 'Mobile Esports', card: '/real-cricket.svg', tagline: 'Step up to the crease, play the winning shot' },
   { no: '16', group: 'sports', sub: 'esports', name: 'BGMI', category: 'Mobile Esports', card: '/bgmi.jpg', tagline: 'Drop in, survive, be the last squad standing' },
   { no: '17', group: 'sports', sub: 'indoor', name: 'Mind Over Moves', form: 'https://forms.gle/gmAZnVqtpro1byvP8', category: 'Rapid Chess Tournament', card: '/chess.jpg', tagline: 'Outthink your opponent, one move at a time', fees: [{ amount: 80 }] },
   { no: '22', group: 'sports', sub: 'indoor', name: 'Carrom', form: 'https://forms.gle/XUApY1sGXovBcgoD7', category: 'Board Game Tournament', card: '/carrom.jpg', tagline: 'Aim sharp, strike smart, chase the queen', fees: [{ amount: 70 }] },

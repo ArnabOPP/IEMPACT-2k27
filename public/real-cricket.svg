@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 398 533" width="398" height="533">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a0a0c"/>
+      <stop offset="1" stop-color="#2a0303"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe3a1"/>
+      <stop offset="1" stop-color="#e9a93a"/>
+    </linearGradient>
+  </defs>
+  <rect width="398" height="533" fill="url(#bg)"/>
+  <g fill="none" stroke="#e9a93a" stroke-opacity=".35" stroke-width="1.5">
+    <circle cx="199" cy="190" r="120"/><circle cx="199" cy="190" r="96"/><circle cx="199" cy="190" r="72"/>
+  </g>
+  <circle cx="199" cy="190" r="46" fill="#c8201c"/>
+  <path d="M158 190c14-16 26-16 41 0s27 16 41 0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text x="199" y="372" font-size="46" font-weight="700" fill="url(#gold)" letter-spacing="3">REAL</text>
+    <text x="199" y="420" font-size="46" font-weight="700" fill="url(#gold)" letter-spacing="3">CRICKET</text>
+    <text x="199" y="456" font-size="13" fill="#ffe3a1" letter-spacing="5">MOBILE ESPORTS</text>
+    <text x="199" y="504" font-size="11" fill="#ffffff" fill-opacity=".55" letter-spacing="3">IEMPACT ’27 · POSTER COMING SOON</text>
+  </g>
+</svg>
