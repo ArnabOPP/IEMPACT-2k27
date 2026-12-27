@@ -695,3 +695,11 @@
     font-size: 19px;
   }
 }
+
+/* partner / sponsor logo inside the About card */
+.evd__logo {
+  display: block;
+  width: clamp(96px, 14vw, 132px);
+  height: auto;
+  margin: 0 0 18px;
+}

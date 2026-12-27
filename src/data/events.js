@@ -2,6 +2,7 @@
 // NOTE: `tagline` is placeholder copy (shown under the carousel) — edit freely.
 // Optional `rules`: [{ title, items[] }] — shown on the event page under "Rules & eligibility".
 // Optional `form`: the event's own registration Google Form; without it, no Register button is shown.
+// Optional `logo`: { src, alt } — a sponsor/partner logo shown in the event page's About card.
 // Optional `fees`: [{ label?, amount }] in ₹, 0 = free (label = Solo/Duo/Group etc.) and `pocs`: [{ name, phone }] — from the Sub-Event Details sheet.
 // `group` sorts each event into a segment on the Events page (see `segments`).
 export const events = [
@@ -468,13 +469,13 @@ export const events = [
   },
   // NOTE: /real-cricket.svg is a placeholder poster — swap `card` for the real artwork when it is ready.
   { no: '15', group: 'sports', sub: 'esports', name: 'Real Cricket', category: 'Mobile Esports', card: '/real-cricket.svg', tagline: 'Step up to the crease, play the winning shot' },
-  { no: '16', group: 'sports', sub: 'esports', name: 'BGMI', category: 'Mobile Esports', card: '/bgmi.jpg', tagline: 'Drop in, survive, be the last squad standing' },
+  { no: '16', group: 'sports', sub: 'esports', name: 'BGMI', category: 'Mobile Esports', card: '/bgmi.jpg', tagline: 'Drop in, survive, be the last squad standing', logo: { src: '/kie-logo.png', alt: 'Krafton India Esports' } },
   { no: '17', group: 'sports', sub: 'indoor', name: 'Mind Over Moves', form: 'https://forms.gle/gmAZnVqtpro1byvP8', category: 'Rapid Chess Tournament', card: '/chess.jpg', tagline: 'Outthink your opponent, one move at a time', fees: [{ amount: 80 }] },
   { no: '22', group: 'sports', sub: 'indoor', name: 'Carrom', form: 'https://forms.gle/XUApY1sGXovBcgoD7', category: 'Board Game Tournament', card: '/carrom.jpg', tagline: 'Aim sharp, strike smart, chase the queen', fees: [{ amount: 70 }] },
   { no: '23', group: 'sports', sub: 'indoor', name: 'Table Tennis', form: 'https://forms.gle/sFSRs9HubLRkzrVt7', category: 'Table Tennis Tournament', card: '/table-tennis.jpg', tagline: 'Fast rallies, sharp reflexes, ultimate glory', fees: [{ label: 'Singles', amount: 100 }, { label: 'Doubles', amount: 200 }] },
   { no: '24', group: 'sports', sub: 'outdoor', name: 'Badminton', form: 'https://docs.google.com/forms/d/1rktoR_SjtBsOm8XBhzjRznZfl2jikuG39yALgnUbECQ/viewform', category: 'Badminton Tournament', card: '/badminton.jpg', tagline: 'Every rally counts, every point matters', fees: [{ label: 'Singles', amount: 200 }, { label: 'Doubles', amount: 400 }] },
-  { no: '25', group: 'sports', sub: 'outdoor', name: 'Tug of War', category: 'Team Strength Contest', card: '/tug-of-war.jpg', tagline: 'Pull hard, stand strong, conquer together' },
-  { no: '26', group: 'sports', sub: 'outdoor', name: 'Arm Wrestling', category: 'Strength Contest', card: '/arm-wrestling.jpg', tagline: 'Lock in, power up, dominate' },
+  { no: '25', group: 'sports', sub: 'outdoor', name: 'Tug of War', category: 'Team Strength Contest', card: '/tug-of-war.jpg', tagline: 'Pull hard, stand strong, conquer together', fees: [{ amount: 200 }] },
+  { no: '26', group: 'sports', sub: 'outdoor', name: 'Arm Wrestling', category: 'Strength Contest', card: '/arm-wrestling.jpg', tagline: 'Lock in, power up, dominate', fees: [{ amount: 49 }] },
   { no: '27', group: 'sports', sub: 'esports', name: 'E-Football', category: 'Football Esports', card: '/e-football.jpg', tagline: 'Controllers locked in, glory is real' },
   {
     no: '28', group: 'cultural', sub: 'drama', name: 'Shrutirawngo', form: 'https://forms.gle/oUfQpDH4wSBF7D7JA', category: 'Audio Drama', card: '/shrutirawngo.jpg', tagline: 'The screen goes dark, the story comes alive',
