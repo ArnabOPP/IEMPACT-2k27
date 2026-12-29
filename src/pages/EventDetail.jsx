@@ -81,7 +81,12 @@ export default function EventDetail() {
       h: 'About',
       body: (
         <>
-          {ev.logo && <img className="evd__logo" src={ev.logo.src} alt={ev.logo.alt} loading="lazy" draggable="false" />}
+          {ev.logo && (
+            <div className="evd__sponsor">
+              <span className="evd__sponsor-label">Sponsored by</span>
+              <img className="evd__logo" src={ev.logo.src} alt={ev.logo.alt} loading="lazy" draggable="false" />
+            </div>
+          )}
           <p className="evd__lead">{ev.tagline}.</p>
           <p>
             {ev.name} is one of the {seg?.name} events at IEMPACT 2027 — {ev.category.toLowerCase()},

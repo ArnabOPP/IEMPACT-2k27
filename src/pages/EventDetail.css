@@ -701,5 +701,17 @@
   display: block;
   width: clamp(96px, 14vw, 132px);
   height: auto;
+  margin: 0;
+}
+
+.evd__sponsor {
   margin: 0 0 18px;
+}
+.evd__sponsor-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
 }

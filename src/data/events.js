@@ -467,7 +467,7 @@ export const events = [
       },
     ],
   },
-  { no: '15', group: 'sports', sub: 'esports', name: 'Real Cricket', form: 'https://forms.gle/t7E4h5gYWDq2VFXB8', category: 'Mobile Esports', card: '/real-cricket.jpg', tagline: 'Step up to the crease, play the winning shot', fees: [{ amount: 0 }] },
+  { no: '15', group: 'sports', sub: 'esports', name: 'Real Cricket', form: 'https://forms.gle/t7E4h5gYWDq2VFXB8', category: 'Mobile Esports', card: '/real-cricket.jpg', logo: { src: '/kie-logo.png', alt: 'Krafton India Esports' }, tagline: 'Step up to the crease, play the winning shot', fees: [{ amount: 0 }] },
   { no: '16', group: 'sports', sub: 'esports', name: 'BGMI', form: 'https://forms.gle/ySsSKNMEPqa256fs6', category: 'Mobile Esports', card: '/bgmi.jpg', tagline: 'Drop in, survive, be the last squad standing', logo: { src: '/kie-logo.png', alt: 'Krafton India Esports' }, fees: [{ amount: 0 }] },
   { no: '17', group: 'sports', sub: 'indoor', name: 'Mind Over Moves', form: 'https://forms.gle/gmAZnVqtpro1byvP8', category: 'Rapid Chess Tournament', card: '/chess.jpg', tagline: 'Outthink your opponent, one move at a time', fees: [{ amount: 80 }] },
   { no: '22', group: 'sports', sub: 'indoor', name: 'Carrom', form: 'https://forms.gle/XUApY1sGXovBcgoD7', category: 'Board Game Tournament', card: '/carrom.jpg', tagline: 'Aim sharp, strike smart, chase the queen', fees: [{ amount: 70 }] },
