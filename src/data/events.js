@@ -476,7 +476,7 @@ export const events = [
   { no: '24', group: 'sports', sub: 'outdoor', name: 'Badminton', form: 'https://docs.google.com/forms/d/1rktoR_SjtBsOm8XBhzjRznZfl2jikuG39yALgnUbECQ/viewform', category: 'Badminton Tournament', card: '/badminton.jpg', tagline: 'Every rally counts, every point matters', fees: [{ label: 'Singles', amount: 200 }, { label: 'Doubles', amount: 400 }] },
   { no: '25', group: 'sports', sub: 'outdoor', name: 'Tug of War', form: 'https://forms.gle/u8aRSG2vhUi3Agkq5', category: 'Team Strength Contest', card: '/tug-of-war.jpg', tagline: 'Pull hard, stand strong, conquer together', fees: [{ amount: 200 }] },
   { no: '26', group: 'sports', sub: 'outdoor', name: 'Arm Wrestling', form: 'https://forms.gle/75W6JdCAAsjKyqoB9', category: 'Strength Contest', card: '/arm-wrestling.jpg', tagline: 'Lock in, power up, dominate', fees: [{ amount: 49 }] },
-  { no: '27', group: 'sports', sub: 'esports', name: 'E-Football', form: 'https://forms.gle/CWtsQCV8h8ENu8up9', category: 'Football Esports', card: '/e-football.jpg', tagline: 'Controllers locked in, glory is real', fees: [{ amount: 0 }] },
+  { no: '27', group: 'sports', sub: 'esports', name: 'E-Football', form: 'https://forms.gle/CWtsQCV8h8ENu8up9', category: 'Football Esports', card: '/e-football.jpg', tagline: 'Controllers locked in, glory is real', fees: [{ amount: 400 }], pocs: [{ name: 'Samim Khan', phone: '8100133496' }, { name: 'Akash Das', phone: '9123919755' }] },
   {
     no: '28', group: 'cultural', sub: 'drama', name: 'Shrutirawngo', form: 'https://forms.gle/oUfQpDH4wSBF7D7JA', category: 'Audio Drama', card: '/shrutirawngo.jpg', tagline: 'The screen goes dark, the story comes alive',
     fees: [{ amount: 299 }],
