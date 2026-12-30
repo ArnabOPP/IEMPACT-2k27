@@ -582,3 +582,67 @@
     transition: none;
   }
 }
+
+/* ---------- compact time range + event links ---------- */
+.sch__time--range {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: clamp(22px, 2vw, 30px);
+  white-space: nowrap;
+}
+.sch__time--range small {
+  font-family: var(--font-body, inherit);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.sch__name a { color: inherit; text-decoration: none; }
+.sch__name a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sch__name em { font-size: 0.55em; font-style: normal; color: var(--sindoor); }
+
+/* ---------- before the fest / to be confirmed ---------- */
+.sch__extra {
+  display: grid;
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px clamp(20px, 5vw, 48px) 20px;
+}
+.sch__extraCard {
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid rgba(139, 26, 26, 0.25);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.sch__extraTitle {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 38px);
+  color: var(--ink);
+}
+.sch__extraTitle em { font-style: normal; color: var(--sindoor); }
+.sch__extraSub {
+  margin: 26px 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sindoor);
+}
+.sch__rows { list-style: none; margin: 0; padding: 0; }
+.sch__rows li {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 1.2fr;
+  gap: 6px 18px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(139, 26, 26, 0.18);
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.sch__rows li a { font-weight: 700; color: var(--ink); text-decoration: none; }
+.sch__rows li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sch__extraNote { margin: 14px 0 0; font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 719px) {
+  .sch__rows li { grid-template-columns: 1fr; }
+}

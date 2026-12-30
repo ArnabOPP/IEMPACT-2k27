@@ -1,17 +1,20 @@
 import { useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { announced, days } from '@/data/schedule'
+import { before, days, tbc } from '@/data/schedule'
 import { events, segments } from '@/data/events'
 import NotFound from '@/pages/NotFound'
 import './EventDetail.css'
 
-const slotOf = (no) => {
-  if (!announced) return null // no official timings yet: show TBA
+// All the schedule entries of an event, plus any pre-fest / to-be-confirmed placement
+const placeOf = (no) => {
+  const rows = []
   for (const d of days) {
-    const s = d.slots.find((x) => x.no === no)
-    if (s) return { day: d.label, date: d.date, time: s.time }
+    for (const s of d.slots) if (s.no === no) rows.push({ day: d, ...s })
   }
-  return null
+  const pre = before.sports.find((x) => x.no === no)
+  const prelim = before.prelims.rows.find((x) => x.no === no)
+  const tentative = tbc.find((x) => x.no === no && !x.title)
+  return { rows, pre, prelim, tentative }
 }
 
 function Moon({ phase }) {
@@ -63,16 +66,33 @@ export default function EventDetail() {
 
   const ev = events[i]
   const seg = segments.find((s) => s.id === ev.group)
-  const slot = slotOf(ev.no)
+  const place = placeOf(ev.no)
   const prev = events[(i - 1 + events.length) % events.length]
   const next = events[(i + 1) % events.length]
   const tba = 'TBA'
 
+  const { rows, pre, prelim, tentative } = place
+  const uniq = (arr) => [...new Set(arr.filter(Boolean))]
+  const dayLabels = uniq(rows.map((r) => r.day.label))
+  const dayDates = uniq(rows.map((r) => r.day.short))
+  const venues = uniq([...rows.map((r) => r.venue), pre?.venue, tentative?.venue])
+  const timeText = rows.length
+    ? uniq(rows.map((r) => (r.note ? `${r.time} (${r.note})` : r.time))).join(' · ')
+    : pre?.time ?? tentative?.when ?? tba
+
   const facts = [
     { k: 'Segment', v: seg?.name, sub: seg?.phase != null && <Moon phase={seg.phase} /> },
-    { k: 'Day', v: slot ? slot.day : tba, sub: slot?.date },
-    { k: 'Time', v: slot?.time ?? tba, sub: slot && 'Reporting time TBA' },
-    { k: 'Venue', v: tba },
+    {
+      k: 'Day',
+      v: dayLabels.length ? dayLabels.join(' & ') : pre ? 'Before the fest' : tba,
+      sub: dayLabels.length
+        ? `${dayDates.join(' & ')} 2027${prelim ? ' · Prelims 10 Jan' : ''}`
+        : pre
+          ? '9 & 10 January 2027'
+          : undefined,
+    },
+    { k: 'Time', v: timeText, sub: rows.length || pre ? 'Tentative' : undefined },
+    { k: 'Venue', v: venues.length ? venues.join(' · ') : tba },
   ]
 
   const info = [
@@ -88,11 +108,25 @@ export default function EventDetail() {
             </div>
           )}
           <p className="evd__lead">{ev.tagline}.</p>
-          <p>
-            {ev.name} is one of the {seg?.name} events at IEMPACT 2027 — {ev.category.toLowerCase()},
-            staged under the Maya sky.
-          </p>
-          <p className="evd__tba">The full write-up is coming soon.</p>
+          {ev.about ? (
+            <p>{ev.about}</p>
+          ) : (
+            <p>
+              {ev.name} is one of the {seg?.name} events at IEMPACT 2027 — {ev.category.toLowerCase()},
+              staged under the Maya sky.
+            </p>
+          )}
+          {ev.faculty && (
+            <p>
+              <strong>Faculty head:</strong> {ev.faculty}
+            </p>
+          )}
+          {prelim && (
+            <p>
+              <strong>Preliminary round:</strong> {before.prelims.date}, {before.prelims.venue}.
+            </p>
+          )}
+          {!ev.about && <p className="evd__tba">The full write-up is coming soon.</p>}
         </>
       ),
     },
@@ -117,7 +151,7 @@ export default function EventDetail() {
     {
       n: '03',
       h: 'Prizes',
-      body: <p className="evd__tba">Prize details will be announced soon.</p>,
+      body: ev.prize ? <p>{ev.prize}.</p> : <p className="evd__tba">Prize details will be announced soon.</p>,
     },
     {
       n: '04',

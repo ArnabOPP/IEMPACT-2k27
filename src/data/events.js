@@ -3,9 +3,10 @@
 // Optional `rules`: [{ title, items[] }] — shown on the event page under "Rules & eligibility".
 // Optional `form`: the event's own registration Google Form; without it, no Register button is shown.
 // Optional `logo`: { src, alt } — a sponsor/partner logo shown in the event page's About card.
+// Official fees/pocs/faculty/about/prize are applied from the `official` map at the bottom of the events list.
 // Optional `fees`: [{ label?, amount }] in ₹, 0 = free (label = Solo/Duo/Group etc.) and `pocs`: [{ name, phone }] — from the Sub-Event Details sheet.
 // `group` sorts each event into a segment on the Events page (see `segments`).
-export const events = [
+const baseEvents = [
   {
     no: '01', group: 'cultural', sub: 'dance', name: 'Eastern Euphoria', form: 'https://forms.gle/BDApcbSmMkoZvNzdA', category: 'Eastern Dance', card: '/euphoria.jpg', tagline: 'Where tradition moves to the rhythm of the soul',
     fees: [{ label: 'Solo', amount: 150 }, { label: 'Duo', amount: 400 }, { label: 'Group', amount: 800 }],
@@ -576,6 +577,35 @@ export const events = [
   { no: '20', group: 'technical', name: 'Workshop 02', category: 'Name to be announced', card: '/workshop-2.png', tagline: 'Details to be announced' },
   { no: '21', group: 'technical', name: 'Workshop 03', category: 'Name to be announced', card: '/workshop-3.png', tagline: 'Details to be announced' },
 ]
+// Official event list (Draft, 29 Dec 2026): fees, event coordinators, faculty heads and descriptions.
+// These override the base entries above, keyed by event number.
+const official = {
+  '04': { fees: [{ amount: 300 }], pocs: [{ name: 'Vedarghya Kundu', phone: '9339463247' }, { name: 'Shinjini Bhattacharyya', phone: '9339750060' }], faculty: 'Prof. Amartya Mukherjee, Prof. Monalisa De', about: 'Solo singing competition for Western music, from blues and rock to pop.' },
+  '03': { fees: [{ amount: 300 }], pocs: [{ name: 'Shinjini Bhattacharyya', phone: '9339750060' }, { name: 'Pragyo Banerjee', phone: '9073833447' }], faculty: 'Prof. Amartya Mukherjee, Prof. Shreeparna Guha, Prof. Gauri Majumdar', about: 'Solo singing competition for Eastern music, from classical ragas to contemporary songs.' },
+  '06': { fees: [{ label: 'Per band', amount: 1000 }], pocs: [{ name: 'Pragyo Banerjee', phone: '9073833447' }, { name: 'Sugata Bazani', phone: '8910171630' }], faculty: 'Prof. Amartya Mukherjee, Prof. Monalisa De', about: 'Battle of the bands, with teams of 4 to 7 members.' },
+  '05': { fees: [{ amount: 300 }], pocs: [{ name: 'Sugata Bazani', phone: '8910171630' }, { name: 'Vedarghya Kundu', phone: '9339463247' }], faculty: 'Prof. Amartya Mukherjee, Prof. Shreeparna Guha, Prof. Gauri Majumdar', about: 'Solo instrumental competition, open to Eastern and Western instruments.' },
+  '09': { fees: [{ amount: 149 }], pocs: [{ name: 'Paramartha Ghosh', phone: '7797032617' }, { name: 'Pragyo Banerjee', phone: '9073833447' }], faculty: 'Prof. Mihirlal Saha', about: 'A new folk music event that brings folk traditions to the main stage. Details yet to be announced.' },
+  '01': { fees: [{ label: 'Solo', amount: 150 }, { label: 'Duo', amount: 400 }, { label: 'Group', amount: 800 }], pocs: [{ name: 'Samriddha Singha Roy', phone: '9330960839' }, { name: 'Debapriya Das', phone: '8336023688' }], faculty: 'Prof. Mili Sarkar, Prof. Koyel Ganguly, Prof. Samapika Das Biswas', about: 'Eastern dance competition on the theme Navarasa, the nine emotions of expression.' },
+  '02': { fees: [{ label: 'Solo', amount: 199 }, { label: 'Duo', amount: 299 }, { label: 'Group', amount: 799 }], pocs: [{ name: 'Akansha Sinha', phone: '6292017298' }, { name: 'Debapriya Roy', phone: '8910657581' }], faculty: 'Prof. Mili Sarkar, Prof. Soumi Dutta, Prof. Koyel Ganguly, Prof. Samapika Das Biswas', about: 'Western dance competition on the theme The Invisible Thread, the unseen bonds that connect us.' },
+  '08': { fees: [{ amount: 199 }], pocs: [{ name: 'Srija Das', phone: '8910055095' }, { name: 'Souranjali Dhar', phone: '8597027268' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'Street dance battle, starting with individual rounds and moving to one-on-one battles.' },
+  '28': { fees: [{ label: 'Per team', amount: 299 }], pocs: [{ name: 'Sreyasi Mondal', phone: '9883177160' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'Audio drama competition, where teams tell a story through voice and sound.' },
+  '12': { fees: [{ label: 'Per team', amount: 499 }], pocs: [{ name: 'Ariktam De', phone: '7003854680' }, { name: 'Kuntal Goswami', phone: '8336810807' }], faculty: 'Prof. Gora Chakraborty', about: 'Street play competition, performed by teams in the open.' },
+  '13': { fees: [{ amount: 0 }], pocs: [{ name: 'Spandan Chakraborty', phone: '9836364257' }, { name: 'Kuntal Goswami', phone: '8336810807' }, { name: 'Ariktam De', phone: '7003854680' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'Open-mic acts held between the scheduled performances.' },
+  '07': { fees: [{ label: 'Per team', amount: 599 }], pocs: [{ name: 'Adarsh Sahoo', phone: '6295395031' }, { name: 'Anish Basu', phone: '8145093055' }], faculty: 'Prof. Asim Kumar Dawn', about: 'Small-sided football tournament for teams.' },
+  '24': { fees: [{ label: 'Singles', amount: 200 }, { label: 'Doubles and mixed (per team)', amount: 400 }], pocs: [{ name: 'Arman Raza', phone: '8235906112' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'Tournament in singles, doubles and mixed doubles.' },
+  '26': { fees: [{ amount: 129 }], pocs: [{ name: 'Chirag Sanghi', phone: '9874972832' }, { name: 'Priyangshu Ghosh', phone: '7980355490' }, { name: 'Ankush Das', phone: '9051488256' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'One-on-one strength contest, conducted by Monster Energy.' },
+  '25': { fees: [{ label: 'Per team', amount: 149 }], pocs: [{ name: 'Priyangshu Ghosh', phone: '7980355490' }, { name: 'Ankush Das', phone: '9051488256' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'Team strength contest, conducted by Monster Energy.' },
+  '11': { fees: [{ label: 'Per team', amount: 100 }], pocs: [{ name: 'Atrijo Banerjee', phone: '9007148837' }, { name: 'Ridhi Anand', phone: '8016580047' }], faculty: 'Prof. Gunjan Kumar, Prof. Writaparna Mukherjee', about: 'Quiz on music, entertainment, literature and arts, for teams of up to 2.' },
+  '17': { fees: [{ amount: 80 }], pocs: [{ name: 'Sagnik Hui', phone: '9476497780' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'Rapid chess tournament.' },
+  '22': { fees: [{ amount: 70 }], pocs: [{ name: 'Meghnath Gorai', phone: '8167243225' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'Carrom board tournament.' },
+  '23': { fees: [{ label: 'Singles', amount: 100 }, { label: 'Doubles', amount: 200 }], pocs: [{ name: 'Shashi Sekhar Singh', phone: '9835643538' }, { name: 'Arman Raza', phone: '8235906112' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'Tournament in singles and doubles.' },
+  '16': { fees: [{ amount: 0 }], pocs: [{ name: 'Priyangshu Ghosh', phone: '7980355490' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'Battle royale tournament on mobile, hosted in partnership with Krafton.', prize: 'Prize pool ₹20,000' },
+  '15': { fees: [{ amount: 0 }], pocs: [{ name: 'Priyangshu Ghosh', phone: '7980355490' }, { name: 'Paramartha Ghosh', phone: '7797032617' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'Solo one-on-one mobile cricket knockout, hosted in partnership with Krafton.', prize: 'Prize pool ₹5,000' },
+  '27': { fees: [{ amount: 400 }], pocs: [{ name: 'Paramartha Ghosh', phone: '7797032617' }, { name: 'Ankush Das', phone: '9051488256' }], faculty: 'Prof. Dr. Sanghamitra Poddar', about: 'Virtual football tournament.' },
+}
+
+export const events = baseEvents.map((e) => ({ ...e, ...official[e.no] }))
+
 
 // Segments on the Events page, in display order. `phase` picks the
 // moon-phase icon (0 = new moon … 4 = full moon).

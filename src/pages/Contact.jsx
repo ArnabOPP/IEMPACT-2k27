@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { coreIntro, domains } from '@/data/coreTeam'
 import './Contact.css'
 
 const EMAIL = 'iemculturalcommunity@gmail.com'
@@ -164,6 +165,31 @@ export default function Contact() {
           ))}
         </div>
       </div>
+
+      {/* THE CORE TEAM — domain by domain */}
+      <section className="ct__core" aria-labelledby="ct-core-title">
+        <p className="eyebrow">{coreIntro.org}</p>
+        <h2 className="display ct__coreTitle" id="ct-core-title">
+          The <em>Core Team</em>
+        </h2>
+        <p className="ct__coreLead">{coreIntro.lead}</p>
+
+        <div className="ct__domains">
+          {domains.map((d) => (
+            <div key={d.name} className="ct__domain">
+              <h3 className="ct__domainName">{d.name}</h3>
+              <ul>
+                {d.people.map(([name, phone]) => (
+                  <li key={`${d.name}-${name}`}>
+                    <span>{name}</span>
+                    <a href={telHref(phone)}>{phone}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
     </section>
   )
 }

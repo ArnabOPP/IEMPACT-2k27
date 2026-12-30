@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { events } from '@/data/events'
-import { announced, days } from '@/data/schedule'
+import { announced, before, days, tbc, scheduleNote } from '@/data/schedule'
 import './Schedule.css'
 
 const byNo = Object.fromEntries(events.map((e) => [e.no, e]))
@@ -186,7 +186,7 @@ export default function Schedule() {
             <button key={d.id} type="button" className="sch__dayChip" onClick={() => jumpTo(d.id)}>
               <strong>{d.label}</strong>
               <span>
-                {announced ? `${d.slots.length} events` : 'To Be Announced'} · {d.date}
+                {announced ? `${d.slots.length} sessions` : 'To Be Announced'} · {d.date}
               </span>
             </button>
           ))}
@@ -194,7 +194,7 @@ export default function Schedule() {
 
         <p className="sch__note">
           {announced
-            ? 'Timings are indicative and will be confirmed closer to the fest.'
+            ? scheduleNote
             : 'The full schedule will be announced soon.'}
         </p>
       </header>
@@ -248,19 +248,27 @@ export default function Schedule() {
                   </li>
                 )}
 
-                {announced && d.slots.map((s) => {
-                  const ev = byNo[s.no]
-                  if (!ev) return null
+                {announced && d.slots.map((s, si) => {
+                  const ev = s.no ? byNo[s.no] : null
+                  if (s.no && !ev) return null
                   const side = n++ % 2 ? 'right' : 'left'
+                  const [from, to] = s.time.split(' – ')
+                  const name = ev ? ev.name : s.title
                   return (
-                    <li key={s.no} className={`sch__slot sch__slot--${side}`}>
+                    <li key={`${d.id}-${si}`} className={`sch__slot sch__slot--${side}`}>
                       <span className="sch__bead" data-node="bead" aria-hidden="true" />
                       <div className="sch__entry">
-                        <time className="sch__time">{s.time}</time>
+                        <time className="sch__time sch__time--range">
+                          <span>{from}</span>
+                          {to && <small>to {to}</small>}
+                        </time>
                         <div className="sch__info">
-                          <p className="sch__cat">{ev.category}</p>
-                          <h3 className="sch__name">{ev.name}</h3>
-                          <p className="sch__tag">{ev.tagline}</p>
+                          <p className="sch__cat">{ev ? ev.category : s.category}</p>
+                          <h3 className="sch__name">
+                            {ev ? <Link to={`/events/${ev.no}`}>{name}</Link> : name}
+                            {s.note ? <em> · {s.note}</em> : null}
+                          </h3>
+                          <p className="sch__tag">{s.venue}</p>
                         </div>
                       </div>
                     </li>
@@ -277,6 +285,55 @@ export default function Schedule() {
           <img className="sch__hand sch__hand--down" src="/hand-lower.png" alt="" aria-hidden="true" />
         </div>
       </div>
+
+      {/* ================= BEFORE THE FEST + TO BE CONFIRMED ================= */}
+      {announced && (
+        <section className="sch__extra">
+          <div className="sch__extraCard">
+            <h2 className="sch__extraTitle">
+              {before.title}: <em>{before.dates}</em>
+            </h2>
+            <ul className="sch__rows">
+              {before.sports.map((r) => (
+                <li key={r.no}>
+                  <Link to={`/events/${r.no}`}>{byNo[r.no]?.name}</Link>
+                  <span>{r.time}</span>
+                  <span>{r.venue}</span>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="sch__extraSub">
+              Preliminary rounds · {before.prelims.date} · {before.prelims.venue}
+            </h3>
+            <ul className="sch__rows">
+              {before.prelims.rows.map((r) => (
+                <li key={r.no}>
+                  <Link to={`/events/${r.no}`}>{byNo[r.no]?.name}</Link>
+                  <span>{byNo[r.no]?.category}</span>
+                  <span>{r.round}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="sch__extraNote">{before.prelims.note}</p>
+          </div>
+
+          <div className="sch__extraCard">
+            <h2 className="sch__extraTitle">
+              Time slots <em>to be confirmed</em>
+            </h2>
+            <ul className="sch__rows">
+              {tbc.map((r) => (
+                <li key={r.title || r.no}>
+                  <Link to={`/events/${r.no}`}>{r.title || byNo[r.no]?.name}</Link>
+                  <span>{r.when}</span>
+                  <span>{r.venue}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ================= CLOSE ================= */}
       <section className="sch__close">
